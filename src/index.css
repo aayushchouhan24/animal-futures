@@ -1,0 +1,44 @@
+@font-face {
+  font-family: 'Wilberforce Sans';
+  src: url('/font/WilberforceSans-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-wilberforce: "Wilberforce Sans", sans-serif; 
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+#world-overlay {
+  --color: #1127ad;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+      transparent 50%,
+      var(--color)
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 60%,
+      color-mix(in srgb, black 30%, transparent) 100%
+    );
+}
