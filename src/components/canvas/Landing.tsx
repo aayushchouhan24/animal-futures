@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { type GLTF } from 'three-stdlib'
 import { useFrame } from '@react-three/fiber'
-import { fbm3d, perlin3d } from '../utils/Noise'
+import { fbm3d, perlin3d } from '../../utils/Noise'
 
 type GLTFResult = GLTF & {
   nodes: {

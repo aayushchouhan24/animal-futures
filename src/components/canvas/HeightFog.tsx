@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { packColorToFloat } from '../utils/utils';
+import { packColorToFloat } from '../../utils/utils';
 
 interface HeightFogProps {
   color: THREE.Color | string | number;      // Base fog color
@@ -102,7 +102,7 @@ export function HeightFog({ color, colorLight, density = 0.3, height = 0.5 }: He
       {/* Fog is required for Three.js pipeline but we hijack fogDensity to carry colorLight (packed) */}
       <fogExp2
         attach="fog"
-        args={[color, packColorToFloat(new THREE.Color(colorLight ?? color))]}
+        args={[color, packColorToFloat(colorLight)]}
       />
     </>
   );
