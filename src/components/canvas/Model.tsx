@@ -16,7 +16,6 @@ type ModelProps = JSX.IntrinsicElements['group'] & {
 
 export function Model({ playAnimation = false, ...props }: ModelProps) {
     const group = useRef<THREE.Group>(null)
-
     // Load scene + animations
     const { scene, animations } = useGLTF('/models/' + props.name as string + '.glb')
     const { actions } = useAnimations(animations, scene)

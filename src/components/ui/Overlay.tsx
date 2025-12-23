@@ -1,5 +1,6 @@
 import { worlds } from '../../utils/worlds';
 import Button from './Button';
+import NavButton from './NavButton';
 import Progress from './Progress';
 
 interface OverlayProps {
@@ -54,21 +55,14 @@ export const Overlay = ({ overlayRef, titleRef, currentWorld, progress, onPrev, 
         {/* Navigation buttons */}
         <div className="flex gap-6 mt-10 items-center">
 
-            <button onClick={onPrev} className="bg-white text-[#2622f7] w-14 h-14 cursor-pointer rounded-full flex items-center pointer-events-auto justify-center shadow-lg hover:scale-105 hover:shadow-2xl transition">
-                <svg viewBox="0 0 20 20" width="26" height="26" fill="currentColor">
-                    <path d="M14 3.869V16.13a1 1 0 0 1-1.555.832l-9.197-6.13a1 1 0 0 1 0-1.665l9.197-6.132A1 1 0 0 1 14 3.87Z" />
-                </svg>
-            </button>
+            <NavButton onClick={onPrev} className='rotate-180' />
 
             <Button>
                 ▪ㅤExplore this worldㅤ▪
             </Button>
 
-            <button onClick={onNext} className="bg-white text-[#2622f7] w-14 h-14 cursor-pointer rounded-full pointer-events-auto flex items-center justify-center shadow-lg hover:scale-105 hover:shadow-2xl transition">
-                <svg viewBox="0 0 20 20" width="26" height="26" fill="currentColor">
-                    <path d="M5 16.131V3.87a1 1 0 0 1 1.555-.833l9.197 6.132a1 1 0 0 1 0 1.664l-9.197 6.131A1 1 0 0 1 5 16.131Z" />
-                </svg>
-            </button>
+            <NavButton onClick={onNext} />
+
 
         </div>
 

@@ -13,6 +13,7 @@ interface SceneContentProps {
 
 export const SceneContent = forwardRef<THREE.Group, SceneContentProps>(
     ({ modelsRef, currentWorld, fogHighlight }, ref) => {
+       
         return (
             <group ref={ref}>
                 {/* Ground plane */}
@@ -25,11 +26,11 @@ export const SceneContent = forwardRef<THREE.Group, SceneContentProps>(
                 <Landing meshColor={fogHighlight} />
 
                 {/* World models (toggle visibility) */}
-                {worlds.map(({ src }, i) => (
+                {worlds.map(({ id }, i) => (
                     <Model
                         key={i}
                         playAnimation={i === currentWorld}
-                        name={src}
+                        name={id}
                         position={[0, 1, 0]}
                         ref={(el: THREE.Group) => (modelsRef.current[i] = el)}
                         visible={i === 0} // Initially only the first is visible

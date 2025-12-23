@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { packColorToFloat } from '../../utils/utils';
 
@@ -11,7 +10,6 @@ interface HeightFogProps {
 }
 
 export function HeightFog({ color, colorLight, density = 0.3, height = 0.5 }: HeightFogProps) {
-  const { scene } = useThree();
 
   // Store values in refs so they don’t force shader rebuild on rerender
   const densityRef = useRef(density);
@@ -92,7 +90,7 @@ export function HeightFog({ color, colorLight, density = 0.3, height = 0.5 }: He
         varying vec3 vWorldPos;
       #endif
     `;
-  }, [color, colorLight, density, height, scene]);
+  }, [color, colorLight, density, height ]);
 
   return (
     <>

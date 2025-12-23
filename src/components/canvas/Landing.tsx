@@ -42,7 +42,7 @@ export function Landing({ meshColor }: { meshColor: THREE.Color }) {
         '#include <begin_vertex>',
         `
           vec3 transformed = position;
-          vec3 pos = position + vec3(uTime * 0.003);
+          vec3 pos = position + uTime * 0.003;
           float noise = fbm(pos * 12.0);
           transformed += normal * noise * 15.0;
         `
